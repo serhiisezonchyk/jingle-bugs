@@ -1,58 +1,60 @@
 # Jingle Bugs
 
-Новорічна tower defense про IT-команду, п’ять релізів для Санти, AI, якого ніхто не просив, і одного дуже злого чат-бота — GrinchGPT.
+A New Year tower defense game about an IT team, five releases for Santa, AI nobody asked for, and one very angry chatbot — GrinchGPT.
 
-**Грати:** https://serhiisezonchyk.github.io/jingle-bugs/
+**Play:** https://serhiisezonchyk.github.io/jingle-bugs/
 
-## Про що гра
+> The game itself is in Ukrainian.
 
-Ялинка-сервер PROD має пережити грудень. З порталу GrinchGPT сніговою доріжкою лізуть баги, мітинги «на 5 хв», «маленькі правочки» від PM, AI-галюцинації та легасі-код. Наймай команду, качай її від Junior до Senior і не дай Uptime впасти до нуля.
+## What it's about
 
-- **Навчання** «Перший робочий день» — тімлід крок за кроком пояснює, хто є хто.
-- **5 глав**, у кожної своя карта, сюжетна кат-сцена у стилі робочого чату та бос у кінці.
-- **6 героїв:** Dev, QA, Designer, AI-асистент, Тімлід, DevOps.
-- **Посібник** з усіма героями та ворогами (боси — сюрприз).
-- Сповіщення від колег із виборами, Jira-задачі з нагородами, зірки за Uptime.
-- 8-бітна музика: «Щедрик» у меню, «Jingle Bells» у грі, Гріг на босах.
+The PROD Christmas-tree server has to survive December. Out of GrinchGPT's portal, along a snowy path, crawl bugs, "just 5 minutes" meetings, "tiny changes" from the PM, AI hallucinations and legacy code. Hire a team, level it up from Junior to Senior, and don't let Uptime drop to zero.
 
-## Керування
+- **Tutorial** "First day at work" — the team lead explains step by step who does what.
+- **5 chapters**, each with its own map, a story cutscene styled as a work chat, and a boss at the end.
+- **6 heroes:** Dev, QA, Designer, AI assistant, Team Lead, DevOps.
+- **Field guide** with all heroes and enemies (bosses stay a surprise).
+- Notifications from coworkers with choices, Jira tasks with rewards, stars for Uptime.
+- 8-bit music: "Shchedryk" in the menu, "Jingle Bells" in game, Grieg for the bosses.
 
-| Дія | Як |
+## Controls
+
+| Action | How |
 |---|---|
-| Обрати героя | картка внизу або `1`–`6` |
-| Поставити | клік по вільній клітинці біля доріжки |
-| Апгрейд / звільнити | клік по герою, `U` — апгрейд |
-| Запустити хвилю раніше | «Зараз» або `Пробіл` (бонус кави) |
-| Посібник | `G` |
-| Пауза / меню | `Esc` |
-| Карта | тягни мишею, колесо або щипок — зум, `0` — скинути |
+| Pick a hero | card at the bottom or `1`–`6` |
+| Place | click a free tile next to the path |
+| Upgrade / fire | click a hero, `U` to upgrade |
+| Start the wave early | "Зараз" button or `Space` (coffee bonus) |
+| Field guide | `G` |
+| Pause / menu | `Esc` |
+| Map | drag with the mouse, wheel or pinch to zoom, `0` to reset |
 
-## Технічне
+## Tech
 
-- Один файл `index.html`, без збірки, бекенду і бази даних.
-- [three.js](https://threejs.org/) r128 з CDN, шрифти Rubik та Unbounded з Google Fonts.
-- Музика генерується у браузері через Web Audio API.
-- Прогрес зберігається в `localStorage` браузера (ключ `ytree-progress`).
+- A single `index.html` file: no build step, no backend, no database.
+- [three.js](https://threejs.org/) r128 from a CDN, Rubik and Unbounded fonts from Google Fonts.
+- Music is synthesized in the browser with the Web Audio API.
+- Progress is saved in the browser's `localStorage` (key `ytree-progress`).
 
-### Запуск локально
+### Run locally
 
-Просто відкрий `index.html` у браузері або підніми статичний сервер:
+Open `index.html` in a browser, or start a static server:
 
 ```sh
 python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Режим налагодження: додай `?debug` до адреси — у консолі з’явиться об’єкт `G`.
+Debug mode: add `?debug` to the URL to get a `G` object in the console.
 
-### Деплой
+### Deploy
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
-## Музика
+## Music
 
-Усі мелодії — суспільне надбання: «Щедрик» (М. Леонтович, 1916), «Jingle Bells» (Дж. Пірпонт, 1857), «В печері гірського короля» (Е. Гріг, 1875).
+All melodies are in the public domain: "Shchedryk" (M. Leontovych, 1916), "Jingle Bells" (J. Pierpont, 1857), "In the Hall of the Mountain King" (E. Grieg, 1875).
 
 ---
 
-Зроблено для адвенту «Анти-Грінч удар». GrinchGPT — вигаданий персонаж.
+Made for the "Anti-Grinch Strike" advent event. GrinchGPT is a fictional character.
