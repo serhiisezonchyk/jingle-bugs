@@ -20,21 +20,33 @@
  <div class="stat up"><span class="k" id="upk">Uptime</span><b id="up">100%</b><i><u id="upbar"></u></i></div>
  <div class="stat"><span class="k">Кава</span><b id="coffee">150</b></div>
  <div class="stat nx"><span class="k" id="nxK">Хвиля 1 через</span><b id="nxV">0:20</b></div><button id="go" title="Запустити хвилю зараз (пробіл) і отримати бонус кави">Зараз</button><div class="nxp" id="nxp"></div>
- <div class="ctl"><button id="spd" title="Швидкість гри: ×1, ×2 або ×3">Швидкість ×1</button><button id="pause">Пауза</button><button id="mute">Звук: так</button><button id="mus">Музика: так</button><button id="guideBtn">Посібник</button><button id="toMenu">Меню</button></div>
+ <div class="ctl"><button id="spd" title="Швидкість гри: ×1, ×2 або ×3">Швидкість ×1</button><button id="pause">Пауза</button><button id="mute" class="ico"></button><button id="mus" class="ico"></button><button id="guideBtn">Посібник</button><button id="toMenu">Меню</button></div>
 </header>
 
 <aside id="jira"><h3>Jira · Спринт <span id="jc">0/0</span></h3><div id="tasks"></div></aside>
 <button id="jt">Задачі</button>
 <div id="toasts"></div>
 <div id="sel" hidden></div>
-<nav id="shop"></nav>
-<div id="abil"></div>
+<div id="dock">
+ <div id="abil"></div>
+ <nav id="shop"></nav>
+</div>
 <div id="zoom"><button id="zIn" title="Наблизити (+)">+</button><button id="zOut" title="Віддалити (−)">−</button><button id="zReset" title="Скинути вигляд (0)">⟲</button></div>
+<div id="inc" role="status" hidden><b></b><span></span><i><u></u></i></div>
 <div id="banner"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div id="menu" class="ov">
- <button id="mMus">Музика: так</button>
+ <div id="mTop">
+  <div id="mLang">
+   <button id="langBtn" class="ico" title="Мова" aria-label="Мова" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.6 4 9s-1 6.400-4 9c-3-2.600-4-5.600-4-9s1-6.400 4-9z"/></svg></button>
+   <div id="langMenu" role="menu" hidden>
+    <button role="menuitemradio" data-lang="uk" lang="uk"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#0057b7" d="M0 0h24v8H0z"/><path fill="#ffd700" d="M0 8h24v8H0z"/></svg>Українська</button>
+    <button role="menuitemradio" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.200" d="M0 0l24 16M24 0L0 16"/><path stroke="#c8102e" stroke-width="1.300" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.200" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>English</button>
+   </div>
+  </div>
+  <button id="mMus" class="ico"></button>
+ </div>
  <div id="mToasts"></div>
  <div class="ticker"><div id="tick"></div></div>
  <div class="mwrap">
@@ -45,6 +57,7 @@
     <button id="mPlay" class="hot">Завантаження…</button>
     <button id="mResume" class="hot" hidden>Повернутися до гри</button>
     <button id="mSel">Обрати рівень</button>
+    <button id="mDaily" hidden>Реліз дня<small></small></button>
     <button id="mEndless" hidden>Овертайм 31.12<small></small></button>
     <button id="mPerks">Перки<small></small></button>
     <button id="mAch">Досягнення<small></small></button>
@@ -54,8 +67,6 @@
     <button id="mExit" hidden>До головного меню</button>
    </div>
    <div class="prog" id="mProg"></div>
-   <p class="mkeys">Клавіші: 1–9 вибір героя, пробіл — запустити хвилю раніше (бонус кави), U апгрейд, F ціль, Q W E R T Y A S здібності, Ctrl+Z скасувати найм, Esc скасувати. Карту можна тягнути мишею, колесо або щипок — зум, 0 — скинути.</p>
-   <p class="credit">Музика (8-біт): «We Wish You a Merry Christmas» — англійська народна колядка, «Jingle Bells» — Дж. Пірпонт (1857), «В печері гірського короля» — Е. Гріг (1875).</p>
   </div>
   <div id="mSelect" hidden>
    <h2>Обрати рівень</h2>
@@ -85,11 +96,16 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/core.js"></script>
+<script src="js/en.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/data.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/state.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/game.js"></script>
+<script src="js/live.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/daily.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/main.js"></script>
 </body>

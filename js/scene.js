@@ -160,15 +160,15 @@ function buildWorld(lv){
  }
  for(const k of pathSet){if(iceSet.has(k))continue;const[x,y]=k.split(',').map(Number);for(let i=0;i<2;i++){const s=mesh(new THREE.SphereGeometry(rnd(.08,.14),8,6),M(th.pathDot||0xffffff,{roughness:1}),wx(x)+rnd(-.4,.4),.02,wz(y)+rnd(-.4,.4),world);s.scale.y=.35;s.castShadow=false}}
  lv.decor.forEach(([x,y,k])=>{if(pathSet.has(K(x,y))||blocked.has(K(x,y))||holeSet.has(K(x,y))||bridgeSet.has(K(x,y)))return;blocked.add(K(x,y));decor(x,y,k)});
- if(lv.bridge){const bt=[...bridgeSet].map(k=>k.split(',').map(Number));const mid=bt[Math.floor(bt.length/2)];if(mid){const sg=label(lv.bridge.sign||'міст будується','#7de3ff',.22);sg.position.set(wx(mid[0]),.9,wz(mid[1]));world.add(sg);bridgeObj=sg}}
+ if(lv.bridge){const bt=[...bridgeSet].map(k=>k.split(',').map(Number));const mid=bt[Math.floor(bt.length/2)];if(mid){const sg=label(lv.bridge.sign||_t('міст будується'),'#7de3ff',.22);sg.position.set(wx(mid[0]),.9,wz(mid[1]));world.add(sg);bridgeObj=sg}}
  const starts=[...new Map(paths.map(p=>[K(...p.start),p])).values()];
- starts.forEach(P=>{
+ starts.forEach((P,pi)=>{
   const [sx,sy]=P.start,o=edgeOut(P.start),ox=o[0]+(o[0]<0?.3:o[0]>=W?-.3:0),oy=o[1]+(o[1]<0?.3:o[1]>=H?-.3:0),side=sx===0||sx===W-1;
   const g=new THREE.Group();g.position.set(wx(ox),0,wz(oy));world.add(g);g.rotation.y=side?0:Math.PI/2;
   const ring=mesh(new THREE.TorusGeometry(.62,.1,10,32),E(0x8be04e,1.4),0,.75,0,g);ring.rotation.y=Math.PI/2;
   const disc=new THREE.Mesh(new THREE.CircleGeometry(.55,32),new THREE.MeshBasicMaterial({color:0x2b6b0f,transparent:true,opacity:.75,side:THREE.DoubleSide}));disc.position.y=.75;disc.rotation.y=Math.PI/2;g.add(disc);
   box(.3,.18,1.5,M(0x1b1b2a),0,.09,0,g);
-  const sg=label('GrinchGPT','#8be04e',.3);sg.position.set(0,1.7,0);g.add(sg);
+  const sg=label(lv.portals?.[pi]||'GrinchGPT','#8be04e',.3);sg.position.set(0,1.7,0);g.add(sg);
   const pl_=new THREE.PointLight(0x8be04e,1.6,5);pl_.position.set(0,1,0);g.add(pl_);
   portals.push({ring,light:pl_,bridge:!!P.bridge});
  });
@@ -182,16 +182,16 @@ function openBridge(){
  const pb=paths.find(p=>p.bridge&&p.closed);if(!pb)return;pb.closed=false;
  for(const k of bridgeSet){const m=tileMesh[k];if(m){m.material=M(0xb98b5a,{roughness:.9});m.position.y=-.03;const[x,y]=k.split(',').map(Number);for(let i=-1;i<=1;i++)box(.9,.03,.12,M(0x7a5233),wx(x),.03,wz(y)+i*.3,world).castShadow=false}pathSet.add(k);blocked.delete(k)}
  if(bridgeObj){world.remove(bridgeObj);bridgeObj=null}
- banner(L.bridge.title||'Міст відкрито',L.bridge.sub||'тепер вороги підуть і цим шляхом');beep([392,523,659],.1,'triangle',.05);
+ banner(L.bridge.title||_t('Міст відкрито'),L.bridge.sub||_t('тепер вороги підуть і цим шляхом'));beep([392,523,659],.1,'triangle',.05);
 }
 const tileK=v=>K(Math.floor(v.x+W/2),Math.floor(v.z+H/2));
 function decor(x,y,k){const g=new THREE.Group();g.position.set(wx(x),.08,wz(y));world.add(g);
  const lab=(t,c,s=.2,h=1)=>{const l=label(t,c,s);l.position.y=h;g.add(l)};
- if(k==='coffee'){box(.5,.7,.45,M(0x2b2b33),0,.35,0,g);box(.36,.18,.06,E(0xff4d5e,.6),0,.55,.23,g);box(.14,.14,.14,M(0xffffff),0,.12,.18,g);lab('кава','#ffcc4d')}
+ if(k==='coffee'){box(.5,.7,.45,M(0x2b2b33),0,.35,0,g);box(.36,.18,.06,E(0xff4d5e,.6),0,.55,.23,g);box(.14,.14,.14,M(0xffffff),0,.12,.18,g);lab(_t('кава'),'#ffcc4d')}
  if(k==='plant'){mesh(new THREE.CylinderGeometry(.2,.16,.35,10),M(0xc2703d),0,.17,0,g);mesh(new THREE.ConeGeometry(.32,.7,7),M(0x2f9e57),0,.7,0,g);mesh(new THREE.SphereGeometry(.05),E(0xff4d5e),.12,.65,.12,g)}
  if(k==='printer'){box(.7,.35,.5,M(0xd9d9e3),0,.18,0,g);box(.4,.02,.3,M(0xffffff),0,.38,.05,g);lab('PC LOAD LETTER','#ff8ae2',.15,.8)}
  if(k==='gifts'){[[0,0,.4,0xff4d5e],[.3,.2,.28,0x7de3ff],[-.25,.25,.3,0xffcc4d]].forEach(([a,b,s,c])=>{box(s,s,s,M(c),a,s/2,b,g);box(s+.02,s*.2,s*.2+.02,M(0xffffff),a,s/2,b,g)})}
- if(k==='xmas'){mesh(new THREE.CylinderGeometry(.35,.35,.1,16),M(0x3a2a63),0,.05,0,g);[0x3b82f6,0x14b8a6,0xec4899].forEach((c,i)=>{box(.22,.22,.22,M(c),Math.cos(i*2.1)*.15,.2+i*.05,Math.sin(i*2.1)*.15,g)});lab('тімбілдінг','#7de3ff',.17,.75)}
+ if(k==='xmas'){mesh(new THREE.CylinderGeometry(.35,.35,.1,16),M(0x3a2a63),0,.05,0,g);[0x3b82f6,0x14b8a6,0xec4899].forEach((c,i)=>{box(.22,.22,.22,M(c),Math.cos(i*2.1)*.15,.2+i*.05,Math.sin(i*2.1)*.15,g)});lab(_t('тімбілдінг'),'#7de3ff',.17,.75)}
  if(k==='server'){box(.6,1.1,.55,M(0x1b1b2a),0,.55,0,g);for(let i=0;i<5;i++)box(.4,.04,.02,E(i%2?0x7de3ff:0x8be04e,1.5),0,.25+i*.18,.28,g)}
  if(k==='crt'){box(.55,.45,.5,M(0xd8cfb4),0,.35,0,g);box(.42,.32,.02,E(0x2f7d32,.8),0,.37,.26,g);box(.3,.1,.3,M(0xc9bfa2),0,.07,0,g);lab('COBOL','#8be04e',.17,.85)}
  if(k==='bean'){const b=mesh(new THREE.SphereGeometry(.35,12,10),M(0xff8ae2),0,.2,0,g);b.scale.y=.6}
@@ -308,7 +308,7 @@ function bossMesh(T){
  return g;
 }
 function enemyMesh(type){
- const T=ET[type];if(T.boss)return bossMesh(T);
+ const T=ET[type];if(T.boss||T.fake)return bossMesh(T);
  const g=new THREE.Group();g.userData.legs=[];
  if(type==='bug'){
   const b=mesh(new THREE.SphereGeometry(.22,12,10),bugMat,0,.2,0,g);b.scale.set(1,.7,1.3);
@@ -318,14 +318,14 @@ function enemyMesh(type){
   box(.02,.18,.02,bugDark,-.05,.4,.33,g).rotation.z=.3;box(.02,.18,.02,bugDark,.05,.4,.33,g).rotation.z=-.3;
  }
  if(type==='meet'){
-  const face=new THREE.MeshStandardMaterial({map:ctex('meet',['5 хв'],{bg:'#ffffff',fg:'#1d1530',font:'900 70px Rubik'})});
+  const face=new THREE.MeshStandardMaterial({map:ctex('meet',[_t('5 хв')],{bg:'#ffffff',fg:'#1d1530',font:'900 70px Rubik'})});
   mesh(new THREE.BoxGeometry(.6,.55,.6),[face,face,M(0xffffff),M(0xffffff),face,face],0,.38,0,g);
   box(.62,.16,.62,M(0xe0303f),0,.72,0,g);
   mesh(new THREE.CylinderGeometry(.03,.03,.16,6),M(0x333333),-.15,.84,0,g);mesh(new THREE.CylinderGeometry(.03,.03,.16,6),M(0x333333),.15,.84,0,g);
   box(.1,.12,.1,M(0x1d1530),-.15,.05,0,g);box(.1,.12,.1,M(0x1d1530),.15,.05,0,g);
  }
  if(type==='pm'){
-  const t=new THREE.MeshStandardMaterial({map:ctex('pm',['+1','фіча'],{bg:'#ffd84d',fg:'#5a3b00',font:'900 52px Rubik',w:200,h:200})});
+  const t=new THREE.MeshStandardMaterial({map:ctex('pm',['+1',_t('фіча')],{bg:'#ffd84d',fg:'#5a3b00',font:'900 52px Rubik',w:200,h:200})});
   g.userData.spin=mesh(new THREE.BoxGeometry(.55,.55,.05),[M(0xf0c63a),M(0xf0c63a),M(0xf0c63a),M(0xf0c63a),t,t],0,.6,0,g);
   box(.04,.3,.04,M(0x1d1530),-.1,.17,0,g);box(.04,.3,.04,M(0x1d1530),.1,.17,0,g);
  }

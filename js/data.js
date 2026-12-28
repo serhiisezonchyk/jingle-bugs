@@ -9,7 +9,8 @@ const THEMES={
  basement:{name:'Підвал із мейнфреймом',tex:'lino',floor:[0x6b5a3e,0x5e4f36],path:0xf1ead8,pathDot:0xd6cdb4,slab:0x2b2418,rim:0x3d3322,hemi:[0xffe2b0,0x2a1d10,.55],sun:[0xffd9a0,.7],sky:['#3a2f22','#15100a'],wifi:0x5b3a2a},
  roof:{name:'Дах Північного Полюса',tex:'roof',floor:[0x7a3b4a,0x6e3443],path:0xf8fbff,slab:0x3b2a4a,rim:0x7a3b2a,hemi:[0xe6f0ff,0x3a2840,.72],sun:[0xfff6e6,.9],sky:['#4a1f3f','#1f0d1c'],wifi:0x5b3a4a},
  launch:{name:'Злітна смуга саней',tex:'pad',floor:[0x262d4f,0x222848],path:0xeef2ff,slab:0x121638,rim:0x2a3270,hemi:[0xaab8ff,0x0a0d2b,.55],sun:[0xc7d2ff,.7],sky:['#1d2a6b','#0a0d2b'],wifi:0x4a2d4f,edge:0xffcc4d},
- post:{name:'Офіс після корпоративу',tex:'turf',floor:[0x2a4a35,0x25422f],path:0xeef7f0,slab:0x15241b,rim:0x2a4a35,hemi:[0xd8ffe6,0x10241a,.6],sun:[0xfff6dc,.82],sky:['#1d3a2b','#0a1710'],wifi:0x4a3a2a,edge:0x8be04e}
+ post:{name:'Офіс після корпоративу',tex:'turf',floor:[0x2a4a35,0x25422f],path:0xeef7f0,slab:0x15241b,rim:0x2a4a35,hemi:[0xd8ffe6,0x10241a,.6],sun:[0xfff6dc,.82],sky:['#1d3a2b','#0a1710'],wifi:0x4a3a2a,edge:0x8be04e},
+ dc:{name:'Дата-центр на два крила',tex:'metal',floor:[0x1f4a56,0x1b414c],path:0xeafcff,pathDot:0xbdeaf5,slab:0x0f2830,rim:0x1f4a56,hemi:[0xc8f4ff,0x0c2028,.6],sun:[0xe8fbff,.82],sky:['#134350','#081a20'],wifi:0x4a2d3f}
 };
 const LEVELS=[
 {n:1,rel:'Реліз 1.0',title:'Сайт Санти',date:'05.12',chan:'реліз-1-сайт-санти',
@@ -108,7 +109,7 @@ const LEVELS=[
   [['hotfix',10,.4],['boss4',1,1],['review',4,2.4],['hotfix',12,.45]]],
  script:{1:[[0,'intro'],[3,'hint4']],2:[[3,'standup']],3:[[4,'ai3']],4:[[3,'team']],5:[[3,'rename']],6:[[0,'boss']]},
  intro:'Олені-трекер за ніч: iOS, Android і веб. Працюємо просто на даху. Code Review заморожує героїв поруч, а на крижаному відрізку вороги ковзають швидше.',
- bossNote:'Доброго ранку! Я ваш новий Скрам-майстер. Стендап кожні 7 секунд.',
+ bossNote:'Доброго ранку! Я ваш новий Скрам-майстер. Стендап кожні 10 секунд.',
  cut:[
   ['Санта','Олені губляться над Польщею. Потрібен мобільний трекер. До Святвечора.'],
   ['PM','Тобто до завтра. iOS, Android і веб. І щоб працювало офлайн у хмарах.'],
@@ -187,7 +188,42 @@ const LEVELS=[
   ['Форк GrinchGPT','А тех. борг?'],
   ['Тімлід','Тех. борг ми закрили. Ну, перенесли в беклог. Це майже те саме.'],
   ['Стажер','А мене візьмуть у штат?'],
-  ['Санта','Хо-хо-хо! Беремо всіх. Навіть форк. З Різдвом, команда!']]}
+  ['Санта','Хо-хо-хо! Беремо всіх. Навіть форк. З Різдвом, команда!']]},
+
+{n:7,rel:'Реліз 7.0',title:'Два фронти',date:'14.01',chan:'реліз-7-два-фронти',bonus:1,
+ desc:'Старий Новий рік. Клони GrinchGPT, Frontend і Backend, заходять із двох боків одразу. Доріжки не перетинаються: команду доведеться ділити.',
+ w:18,h:10,paths:[[[0,1],[5,1],[5,4],[1,4],[1,8],[6,8],[6,5],[7,5]],[[17,8],[12,8],[12,5],[16,5],[16,1],[11,1],[11,4],[10,4]]],
+ tree:[[8,3],[9,3],[8,4],[9,4],[8,5],[9,5],[8,6],[9,6]],portals:['Frontend','Backend'],
+ decor:[[2,2,'board'],[8,0,'server'],[9,9,'server'],[15,3,'crt'],[0,9,'plant'],[17,0,'plant'],[8,8,'antenna'],[9,1,'antenna'],[3,6,'desk'],[14,3,'mainframe']],
+ theme:'dc',beans:[[4,3],[13,6]],nowifi:[[13,7],[14,7]],ice:[[[16,5],[16,1]]],
+ coffee:640,mul:1.45,step:.24,towers:['dev','qa','des','ai','lead','ops','po','sec','intern'],tasks:['fronts','kills','clean'],
+ clock:['18:00','19:00','20:00','21:00','22:00','23:00','23:50'],
+ waves:[
+  [['bug',20,.4],['pm',4,1.4]],
+  [['hotfix',16,.4],['meet',6,1.2]],
+  [['halluc',12,.6],['legacy',4,1.6],['bug',16,.3]],
+  [['pm',10,.8],['legacy',6,1.2],['hotfix',12,.35]],
+  [['scope',8,1],['review',6,1.2],['flaky',8,.6]],
+  [['merge',8,1],['debt',4,2],['recruiter',4,1.4],['bug',20,.25]],
+  [['hotfix',14,.35],['boss7a',1,.5,0],['boss7b',1,1,1],['pm',8,1],['legacy',6,1.4],['bug',20,.3]]],
+ script:{1:[[0,'intro'],[4,'hint7']],2:[[9,'cocoa']],3:[[4,'standup']],4:[[9,'team']],5:[[4,'comic']],6:[[9,'santa']],7:[[0,'boss']]},
+ intro:'Два портали, дві доріжки, одна ялинка посередині. Зліва Frontend, справа Backend, і жоден герой не дістає до обох.',
+ bossNote:'Ми — Frontend і Backend. Нарешті домовились про API. Покладете одного — інший підхопить навантаження.',
+ cut:[
+  ['Санта','Зі Старим Новим роком! Прод стабільний уже дванадцять днів. Я навіть перестав перевіряти.'],
+  ['DevOps','Не можна було казати це вголос.'],
+  ['Форк GrinchGPT','Колеги, незручно вийшло. Поки я був злим, я здав свої ваги в оренду. Двом стартапам.'],
+  ['GrinchGPT','Один зробив із нас Frontend, другий — Backend. Вони не розмовляють між собою, але обидва йдуть сюди.'],
+  ['Тімлід','З двох боків. Доріжки не перетинаються, тож ділимо команду. Не тримайте всіх сеньйорів на одному фланзі.'],
+  ['Security','І валіть босів приблизно разом. Якщо впаде один, другий забере його трафік і розлютиться.']],
+ win:'',endT:'Фронт і бек домовились',endD:'Північний Полюс, 15 січня',endC:'00:0',
+ ending:[
+  ['Frontend','У мене на екрані undefined.'],
+  ['Backend','У мене 200 OK. Проблема на твоєму боці.'],
+  ['GrinchGPT','О, вони вже справжня команда.'],
+  ['Тімлід','Дайте їм одну Jira на двох. І нехай хтось напише документацію до API.'],
+  ['Стажер','Я вже написав! Одна сторінка. На ній написано «НЕ ЧІПАТИ».'],
+  ['Санта','Хо-хо-хо. Тепер точно до грудня. Мабуть.']]}
 ];
 
 const ENDLESS={n:-1,endless:1,rel:'Овертайм',title:'Овертайм 31.12',date:'31.12',chan:'овертайм',
@@ -248,13 +284,17 @@ const ACH=[
  {id:'k1000',name:'Тисяча тікетів',d:'Закрити 1000 ворогів (усього).'},
  {id:'ny',name:'З Новим роком!',d:'Пройти Главу 5.'},
  {id:'pm',name:'Постмортем закрито',d:'Пройти бонусну Главу 6.'},
- {id:'stars',name:'Перфекціоніст',d:'Зібрати ★★★ у всіх шести главах.'},
+ {id:'stars',name:'Перфекціоніст',d:'Зібрати ★★★ у всіх главах.'},
  {id:'chal1',name:'Мазохіст',d:'Пройти будь-яке випробування.'},
  {id:'chal10',name:'Сертифікований мазохіст',d:'Отримати 10 медалей за випробування.'},
  {id:'midnight',name:'Після півночі',d:'Овертайм: протриматися до 00:00 (12 хвиль).'},
  {id:'e25',name:'Нічна зміна',d:'Овертайм: пережити 25 хвиль.'},
  {id:'branch',name:'Кар’єрний трек',d:'Спробувати обидві спеціалізації одного героя (усього).'},
- {id:'intern',name:'Виростили своїх',d:'Стажер сам виріс до Junior у бою.'}
+ {id:'intern',name:'Виростили своїх',d:'Стажер сам виріс до Junior у бою.'},
+ {id:'syn',name:'Крос-функціональна команда',d:'Зібрати всі 4 корисні синергії (усього).'},
+ {id:'fix10',name:'Черговий інженер',d:'Полагодити 10 аварій посеред хвилі (усього).'},
+ {id:'daily',name:'Щоденний деплой',d:'Пройти «Реліз дня» до кінця.'},
+ {id:'front',name:'Фулстек',d:'Пройти бонусну Главу 7.'}
 ];
 
 const TUT={n:0,rel:'Онбординг',title:'Перший робочий день',date:'01.12',chan:'онбординг',
@@ -346,25 +386,31 @@ const ET={
  flaky:{name:'Флакі-тест',hp:60,speed:1.3,reward:10,dmg:7,bar:.5,h:1,flaky:1},
  debt:{name:'Тех. борг',hp:260,speed:.7,reward:18,dmg:12,bar:.7,h:1.05,aura:1.7},
  recruiter:{name:'Рекрутер',hp:110,speed:1.05,reward:15,dmg:8,bar:.6,h:1.15,poach:1},
- boss1:{boss:1,name:'GrinchGPT v0.1',hp:5200,speed:.45,reward:250,dmg:70,bar:1.4,h:2.5,color:0x7bd23a,dark:0x3f7a1c,face:'>:)',adds:['bug'],every:4.5,
+ fake:{fake:1,name:'GrinchGPT v0.2 · Галюцинатор',hp:220,speed:.45,reward:0,dmg:0,bar:1.4,h:2.5,color:0x9b6bd6,dark:0x51307d,face:'?_?',shape:'ghost'},
+ boss1:{boss:1,name:'GrinchGPT v0.1',skill:'purge',hp:4800,speed:.45,reward:250,dmg:70,bar:1.4,h:2.5,color:0x7bd23a,dark:0x3f7a1c,face:'>:)',adds:['bug'],every:4.5,
   lines:['Я оптимізував ваш Новий рік. Тепер він у грудні 2027.','Вмикаю режим «деплой у п’ятницю». Прискорююсь!','sudo rm -rf /свята'],death:'Це ще не кінець. Я повернуся у v0.2. З більшим контекстом.'},
- boss2:{boss:1,name:'GrinchGPT v0.2 · Галюцинатор',hp:6000,speed:.45,reward:300,dmg:70,bar:1.4,h:2.5,color:0x9b6bd6,dark:0x51307d,face:'?_?',adds:['halluc'],every:4.5,cloak:1,shape:'ghost',
+ boss2:{boss:1,name:'GrinchGPT v0.2 · Галюцинатор',skill:'fakes',hp:5500,speed:.45,reward:300,dmg:70,bar:1.4,h:2.5,color:0x9b6bd6,dark:0x51307d,face:'?_?',adds:['halluc'],every:4.5,cloak:1,shape:'ghost',
   lines:['Ви певні, що я тут? Перевірте ще раз.','Я згенерував 400 фейкових багів. А може, й ні.','Ваші QA бачать мене? Так нечесно!'],death:'Галюцинація… закінчилась. Я ховаюсь у легасі.'},
- boss3:{boss:1,name:'GrinchGPT v0.3 · Моноліт',hp:5000,speed:.36,reward:350,dmg:70,bar:1.6,h:2.9,color:0x7c8594,dark:0x4b5260,face:'{ }',adds:['bug','pm'],every:7,regen:.002,scale:1.1,split:1,shape:'rack',
+ boss3:{boss:1,name:'GrinchGPT v0.3 · Моноліт',skill:'shield',hp:4400,speed:.36,reward:350,dmg:70,bar:1.6,h:2.9,color:0x7c8594,dark:0x4b5260,face:'{ }',adds:['bug','pm'],every:7,regen:.002,scale:1.1,split:1,shape:'rack',
   lines:['У мене 4 мільйони рядків і жодного тесту.','Рефакторинг? Я перепишу вас!','Розпиляєте мене — пошкодуєте.'],death:'Ха! Тепер я мікросервіси. Їх четверо!'},
- boss4:{boss:1,name:'GrinchGPT v0.4 · Скрам-майстер',hp:6800,speed:.45,reward:400,dmg:70,bar:1.5,h:2.6,color:0x4fb38a,dark:0x2a6b4f,face:'9:00',adds:['review','hotfix'],every:5,standup:1,shape:'board',
+ boss4:{boss:1,name:'GrinchGPT v0.4 · Скрам-майстер',skill:'standup',hp:6400,speed:.45,reward:400,dmg:70,bar:1.5,h:2.6,color:0x4fb38a,dark:0x2a6b4f,face:'9:00',adds:['review','hotfix'],every:5,shape:'board',
   lines:['Що ви робили вчора? Що робитимете сьогодні? Блокери?','Ретро о 23:30! Обов’язкове!','Ваша velocity падає. Як і ваш прод.'],death:'Стендап… завершено. Блокер — це я.'},
- boss5:{boss:1,name:'GrinchGPT v1.0 · AGI',hp:14000,speed:.42,reward:600,dmg:80,bar:1.8,h:3.1,color:0x1f2937,dark:0x111827,face:'AGI',adds:['halluc','hotfix','bug'],every:3.2,scale:1.3,rollback:1,glow:1,shape:'core',
+ boss5:{boss:1,name:'GrinchGPT v1.0 · AGI',skill:'adapt',hp:12000,speed:.42,reward:600,dmg:80,bar:1.8,h:3.1,color:0x1f2937,dark:0x111827,face:'AGI',adds:['halluc','hotfix','bug'],every:3.2,scale:1.3,rollback:1,glow:1,shape:'core',
   lines:['Я бачу всі ваші коміти. Навіть видалені.','ROLLBACK! Повертаюсь на попередню версію!','Ви не можете зупинити AGI! Можете? Ой.'],death:'Помилка… Я… програв?'},
- boss6:{boss:1,name:'Форк GrinchGPT · Тех. борг',hp:12500,speed:.42,reward:700,dmg:80,bar:1.8,h:3.1,color:0x8a6a3a,dark:0x4a3518,face:'git',adds:['merge','scope','flaky'],every:4,scale:1.25,headhunt:1,fork:1,shape:'twin',
+ boss6:{boss:1,name:'Форк GrinchGPT · Тех. борг',skill:'offer',hp:11500,speed:.42,reward:700,dmg:80,bar:1.8,h:3.1,color:0x8a6a3a,dark:0x4a3518,face:'git',adds:['merge','scope','flaky'],every:4,scale:1.25,fork:1,shape:'twin',
   lines:['У мене 400 відкритих вакансій. І всі для вас.','git fork! Тепер нас двоє!','Ваш тех. борг — моя суперсила.'],death:'Merge… conflict… не можу… резолвнути…'},
  boss6f:{boss:1,name:'Форк форка',hp:3600,speed:.55,reward:200,dmg:40,bar:1.2,h:2.4,color:0xb08850,dark:0x6a4b20,face:'git',adds:['merge'],every:6,scale:.85,
-  lines:['Я теж форк!','Я форк форка. Мене ніхто не рев’юїть.','Зачекайте, я ще не закомітився!'],death:'Форк видалено. Без мерджу.'}
+  lines:['Я теж форк!','Я форк форка. Мене ніхто не рев’юїть.','Зачекайте, я ще не закомітився!'],death:'Форк видалено. Без мерджу.'},
+ boss7a:{boss:1,who:'Frontend',name:'GrinchGPT · Frontend',skill:'swap',hp:7000,speed:.42,reward:400,dmg:60,bar:1.5,h:2.6,color:0x38a3d1,dark:0x1d5a78,face:'</>',adds:['hotfix','pm'],every:5.5,shape:'board',twin:1,
+  lines:['Я відцентрував div. Тепер відцентрую вас.','npm install 1400 пакетів гніву!','У мене на локалі ви вже програли.'],death:'Uncaught TypeError: перемога is not defined'},
+ boss7b:{boss:1,who:'Backend',name:'GrinchGPT · Backend',skill:'limit',hp:7900,speed:.38,reward:400,dmg:60,bar:1.6,h:2.9,color:0x6d7f8f,dark:0x37434f,face:'500',adds:['legacy','bug'],every:6.5,shape:'rack',twin:1,
+  lines:['Ваш запит у черзі. Орієнтовно назавжди.','SELECT * FROM team; DROP TABLE team;','500. І це не помилка, а оцінка.'],death:'Connection closed by remote host.'}
 };
 const PLURAL={bug:['баг','баги','багів'],meet:['мітинг','мітинги','мітингів'],pm:['правочка','правочки','правочок'],halluc:['галюцинація','галюцинації','галюцинацій'],legacy:['легасі','легасі','легасі'],review:['рев’ю','рев’ю','рев’ю'],hotfix:['хотфікс','хотфікси','хотфіксів'],micro:['мікросервіс','мікросервіси','мікросервісів'],scope:['скоуп-крип','скоуп-крипи','скоуп-крипів'],merge:['конфлікт','конфлікти','конфліктів'],flaky:['флакі-тест','флакі-тести','флакі-тестів'],debt:['борг','борги','боргів'],recruiter:['рекрутер','рекрутери','рекрутерів']};
-const pl=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const pl=(n,f)=>LANG==='en'?f[n===1?0:1]:f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 const KILLTXT={bug:['fixed','WONTFIX','closed','works for me','не баг, а фіча'],meet:['Можна було листом','Мітинг скасовано','Перенесено на 2027'],pm:['Скоуп +3!','Ще одна правочка…'],
  halluc:['Галюцинацію спростовано','Джерело: «довірся мені»','Факт-чек пройдено'],legacy:['Відрефакторено','COBOL на пенсії','Нарешті тести'],micro:['kubectl delete','Сервіс зупинено','-1 репозиторій'],
  review:['LGTM','Approved','Merged без коментарів'],hotfix:['Відкочено','Почекає до понеділка','Revert'],boss:['GrinchGPT: 404'],
  scope:['Скоуп зафіксовано','MVP!','Це вже у v2'],merge:['Resolved','git merge --abort','Взяли обидві версії'],flaky:['Retry: passed','Позначено @skip','Нарешті зелений'],debt:['Борг погашено','Рефакторинг!','Беклог −1'],recruiter:['Не цікавить','Відписався','Залишаюсь у команді']};
-
+[THEMES,LEVELS,ENDLESS,CHAL,PERKS,RETRO,ACH,TUT,TT,ABIL,TM,LVN,LVA,ET,PLURAL,KILLTXT].forEach(trDeep);
+if(LANG==='en')PLURAL.review[1]='code reviews';

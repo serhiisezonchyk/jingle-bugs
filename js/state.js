@@ -4,21 +4,28 @@
    ========================================================= */
 let S=null,towers=[],enemies=[],projs=[],fx=[],texts=[],occ={},tasks=[],timers=[];
 let sel=null,shopSel=null,taskSeq=101,muted=false,inGame=false,lvIdx=0;
-const P0=()=>({cur:1,unl:1,stars:{},tut:false,seen:{},med:{},ach:{},perks:[],tot:{kills:0,heal:0,abil:[],br:[]},best:0,retro:null});
+const P0=()=>({cur:1,unl:1,stars:{},tut:false,seen:{},med:{},ach:{},perks:[],tot:{kills:0,heal:0,abil:[],br:[],syn:[],fix:0},best:0,daily:{},retro:null});
 let P=P0();
 try{const p=JSON.parse(localStorage.getItem('ytree-progress')||'null');if(p&&p.unl)P={...P0(),...p,cur:p.cur||1,tut:p.tut??(p.unl>1||Object.keys(p.stars||{}).length>0),seen:p.seen||{},tot:{...P0().tot,...(p.tot||{})}};else{const b=JSON.parse(localStorage.getItem('ytree-best')||'{}');if(b.l1)P={...P0(),cur:2,unl:2,stars:{1:b.l1>=90?3:b.l1>=50?2:1},tut:true}}}catch(e){}
+/* a chapter added after the player finished the previous last one must be open */
+LEVELS.forEach(l=>{if(P.stars[l.n]&&l.n<LEVELS.length)P.unl=Math.max(P.unl,l.n+1)});
 function saveP(){try{localStorage.setItem('ytree-progress',JSON.stringify(P))}catch(e){}}
 const hasPerk=id=>P.perks.includes(id);
 const medals=()=>Object.values(P.med).reduce((a,m)=>a+m.length,0);
 const starSum=()=>LEVELS.reduce((a,l)=>a+(P.stars[l.n]||0),0);
 const xpTotal=()=>starSum()+medals()+Object.keys(P.ach).length;
 const xpFree=()=>xpTotal()-PERKS.filter(p=>hasPerk(p.id)).reduce((a,p)=>a+p.cost,0);
+/* perks are off in the release of the day, so that scores are comparable */
+const perkOn=id=>!L.daily&&hasPerk(id);
+/* generated levels (overtime, release of the day) share scaling and rewards */
+const isGen=()=>L.endless||L.daily;
+const lvLabel=l=>l.endless?_t('Овертайм'):l.daily?_t('Реліз дня'):l.n?_t('Глава ')+l.n:_t('Навчання');
 /* run modifiers: perks + challenge + retro bonuses */
 function buildMods(chal,retro){
  const m={dmg:{},rng:{},upg:1,hire:1,sell:.6,cd:1,wave:1,bounty:0,espd:1,reward:1,qslow:1,coffee:1,cash:0,up:0};
  const mul=(o,ks,v)=>ks.forEach(k=>o[k]=(o[k]||1)*v);
- if(hasPerk('coffee'))m.coffee*=1.15;if(hasPerk('sell'))m.sell=.8;if(hasPerk('wave'))m.wave*=1.25;if(hasPerk('uptime'))m.up+=10;
- if(hasPerk('cd'))m.cd*=.8;if(hasPerk('hire'))m.hire*=.9;if(hasPerk('eye'))mul(m.rng,['qa','sec'],1.15);
+ if(perkOn('coffee'))m.coffee*=1.15;if(perkOn('sell'))m.sell=.8;if(perkOn('wave'))m.wave*=1.25;if(perkOn('uptime'))m.up+=10;
+ if(perkOn('cd'))m.cd*=.8;if(perkOn('hire'))m.hire*=.9;if(perkOn('eye'))mul(m.rng,['qa','sec'],1.15);
  if(chal==='fri')m.espd*=1.35;if(chal==='cut'){m.coffee*=.5;m.reward*=.75}if(chal==='sla')m.up-=70;
  for(const r of retro||[]){
   if(r==='cash')m.cash+=120;if(r==='devdmg')mul(m.dmg,['dev','intern'],1.25);if(r==='range')mul(m.rng,Object.keys(TT),1.1);
@@ -32,7 +39,7 @@ const statsOf=(type,lv,br)=>lv<2?TT[type].lv[lv]:TT[type].br[br||0];
 const lvName=(type,lv,br)=>lv<2?(TT[type].ln||LVN)[lv]:TT[type].br[br||0].n;
 const avail=()=>L.towers.filter(k=>!(S&&S.chal==='nodev'&&(k==='dev'||k==='intern'))&&!(S&&S.chal==='ai'&&!['ai','qa','lead'].includes(k)));
 function freshState(chal,retro){const m=buildMods(chal,retro);return{coffee:Math.round(L.coffee*m.coffee)+m.cash,uptime:100+m.up,wave:0,state:'build',speed:S?S.speed:1,paused:false,queue:[],wt:0,freeze:0,team:0,leak:false,shake:0,
- stats:{kills:0,spent:0,tasks:0,leaks:0,upg:0,early:0,sells:0},noteT:8,usedNotes:new Set(),hpMul:1,alt:0,chal,retro:[...(retro||[])],m,ab:{},hack:0,ot:0,regress:0,freeUpg:hasPerk('upg'),bossMul:1}}
+ stats:{kills:0,spent:0,tasks:0,leaks:0,upg:0,early:0,sells:0,fixed:0,saved:0},noteT:8,usedNotes:new Set(),hpMul:1,alt:0,chal,retro:[...(retro||[])],m,ab:{},hack:0,ot:0,regress:0,freeUpg:perkOn('upg'),bossMul:1,inc:null,lag:0,marks:[]}}
 
 /* ---------- audio ---------- */
 let AC=null;
@@ -91,9 +98,10 @@ function bossStep(i,t){
  if(pass&&i%8===0)tone('sawtooth',35,t,e*7.5,.05);
 }
 const SONGS={menu:{e8:E8,len:SONG,f:(i,t)=>musStep(i,t)},game:{e8:60/152/2,len:JB.len,f:gameStep},boss:{e8:60/200/2,len:HK.len*2,f:bossStep}};
+/* every song plays through its own gain node: on a swap the old one is unplugged, so its long notes cannot ring over the new song */
 function musSched(){if(!AC)return;
  if(MUS.want!==MUS.cur&&!MUS.swapAt){MUS.swapAt=AC.currentTime+.35;const g=MUS.gain.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(g.value,AC.currentTime);g.linearRampToValueAtTime(0,MUS.swapAt)}
- if(MUS.swapAt&&AC.currentTime>=MUS.swapAt-.05){MUS.cur=MUS.want;MUS.swapAt=0;MUS.i=0;MUS.next=Math.max(MUS.next,AC.currentTime+.05);const g=MUS.gain.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(0,AC.currentTime);g.linearRampToValueAtTime(MUS.level,AC.currentTime+.6)}
+ if(MUS.swapAt&&AC.currentTime>=MUS.swapAt-.05){MUS.cur=MUS.want;MUS.swapAt=0;MUS.i=0;MUS.next=AC.currentTime+.05;MUS.gain.disconnect();MUS.gain=AC.createGain();MUS.gain.connect(AC.destination);const g=MUS.gain.gain;g.setValueAtTime(0,AC.currentTime);g.linearRampToValueAtTime(MUS.level,AC.currentTime+.6)}
  if(MUS.swapAt)return;
  MUS.song=SONGS[MUS.cur];
  while(MUS.next<AC.currentTime+.25){MUS.song.f(MUS.i,MUS.next);MUS.next+=MUS.song.e8;MUS.i=(MUS.i+1)%MUS.song.len}}
@@ -101,7 +109,13 @@ function musWant(w){MUS.want=w;if(!MUS.timer)MUS.cur=w}
 function musStart(){if(!MUS.on||MUS.timer)return;try{getAC();MUS.gain=AC.createGain();MUS.gain.gain.setValueAtTime(0,AC.currentTime);MUS.gain.gain.linearRampToValueAtTime(MUS.level,AC.currentTime+1.2);MUS.gain.connect(AC.destination);MUS.next=AC.currentTime+.1;MUS.i=0;MUS.cur=MUS.want;MUS.swapAt=0;MUS.timer=setInterval(musSched,60);musSched()}catch(e){}}
 function musStop(){if(!MUS.timer)return;clearInterval(MUS.timer);MUS.timer=null;const g=MUS.gain;try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+.4);setTimeout(()=>g.disconnect(),600)}catch(e){}}
 function musLevel(v){MUS.level=v;if(MUS.timer&&AC&&!MUS.swapAt&&MUS.want===MUS.cur){MUS.gain.gain.cancelScheduledValues(AC.currentTime);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,AC.currentTime);MUS.gain.gain.linearRampToValueAtTime(v,AC.currentTime+.8)}}
-function musLabel(){const t='Музика: '+(MUS.on?'так':'ні');$('mus').textContent=t;$('mMus').textContent=t}
+const spk=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${d}"/></svg>`;
+const SPK_ON=spk('M15 9.200a4 4 0 0 1 0 5.600M17.600 6.500a7.800 7.800 0 0 1 0 11'),SPK_OFF=spk('M4 3.500l16.500 17');
+const note8=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V6l10-2v11.500"/><g fill="currentColor"><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></g>${d}</svg>`;
+const NOTE_ON=note8(''),NOTE_OFF=note8('<path d="M4 3.500l16.500 17"/>');
+function icoBtn(id,svg,t){const b=$(id);b.innerHTML=svg;b.title=t;b.setAttribute('aria-label',t)}
+function musLabel(){const t=_t('Музика: ')+(MUS.on?_t('так'):_t('ні'));icoBtn('mus',MUS.on?NOTE_ON:NOTE_OFF,t);icoBtn('mMus',MUS.on?SPK_ON:SPK_OFF,t)}
+function muteLabel(){icoBtn('mute',muted?SPK_OFF:SPK_ON,_t('Звук: ')+(muted?_t('ні'):_t('так')))}
 function musToggle(){MUS.on=!MUS.on;try{localStorage.setItem('ytree-music',MUS.on?'1':'0')}catch(e){}MUS.on?(musStart(),musClaim()):musStop();musLabel()}
 $('mus').addEventListener('click',musToggle);$('mMus').addEventListener('click',e=>{e.stopPropagation();musToggle()});
 for(const ev of['pointerdown','keydown'])addEventListener(ev,e=>{if(e.target.closest?.('#mMus,#mus'))return;if(MUS.on&&!MUS.timer){musStart();musClaim()}},true);
